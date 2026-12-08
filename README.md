@@ -19,19 +19,16 @@ Default URL: ```http://127.0.0.1:5173/```
 
 ## Angular - Deploy Instructions
 
-    1. Open directory.
+### 1. Open directory.
 
     cd angular-app
-
     
-    2. Install Node.js (If node_modules not exists).
+### 2. Install Node.js (If node_modules not exists).
 
     npm install
 
-
-    2. Start on localhost.
+### 3. Start on localhost.
 
     npx ng serve --host 0.0.0.0
 
-
-    Default URL: http://127.0.0.1:4200/
+Default URL: ```http://127.0.0.1:4200/```
