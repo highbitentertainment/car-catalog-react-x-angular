@@ -4,21 +4,15 @@ Car catalog writen on React (Car catalog) + Angular (Car compare).
 ## React - Deploy Instructions
 
 1. Open directory.
-
-    cd react-app
-
+    ```cd react-app```
 
 2. Install Node.js (If node_modules not exists).
+    ```npm install```
 
-    _npm install_
+3. Start on localhost.
+    ```npm run dev -- --host 0.0.0.0```
 
-
-    2. Start on localhost.
-
-    npm run dev -- --host 0.0.0.0
-
-
-    Default URL: http://127.0.0.1:5173/
+Default URL: ```http://127.0.0.1:5173/```
 
 ## Angular - Deploy Instructions
 
