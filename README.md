@@ -8,9 +8,9 @@ Car catalog writen on React (Car catalog) + Angular (Car compare).
     cd react-app
 
 
-    2. Install Node.js (If node_modules not exists).
+2. Install Node.js (If node_modules not exists).
 
-    npm install
+    _npm install_
 
 
     2. Start on localhost.
