@@ -1,0 +1,103 @@
+
+<section class="page">
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">CAR COMPARISON</span>
+      <h1>Сравнение автомобилей</h1>
+      <p class="description">
+        Выберите автомобили и сравните их характеристики.
+      </p>
+    </div>
+
+    <div class="counter">
+      {{ comparedCars.length }} / 3
+    </div>
+  </div>
+
+  <section class="add-panel">
+    <h2>Добавить автомобиль</h2>
+
+    <form (ngSubmit)="addSelectedCar()">
+      <div class="form-controls">
+        <select
+          name="selectedCar"
+          [(ngModel)]="selectedCarId"
+          required
+        >
+          <option value="" disabled>Выберите автомобиль</option>
+
+          @for (car of filteredCars; track car.id) {
+            <option [value]="car.id">
+              {{ car.make }} {{ car.model }} ({{ car.year }})
+            </option>
+          }
+        </select>
+
+        <button
+          type="submit"
+          [disabled]="loading || comparedCars.length >= 3"
+        >
+          Добавить
+        </button>
+      </div>
+    </form>
+
+    <input
+      class="search-input"
+      type="text"
+      placeholder="Поиск автомобиля..."
+      name="search"
+      [(ngModel)]="searchQuery"
+    />
+
+    <p class="hint">
+      Можно добавить максимум 3 автомобиля.
+    </p>
+  </section>
+
+  @if (message) {
+    <p class="message">{{ message }}</p>
+  }
+
+  @if (loading) {
+    <div class="status">
+      Загрузка автомобилей...
+    </div>
+  } @else if (error) {
+    <div class="status error">
+      {{ error }}
+
+      <button type="button" (click)="loadCars()">
+        Повторить
+      </button>
+    </div>
+  } @else {
+    <section class="comparison-section">
+      <div class="section-heading">
+        <h2>Результат сравнения</h2>
+
+        @if (comparedCars.length > 0) {
+          <button
+            class="clear-button"
+            type="button"
+            (click)="clearComparison()"
+          >
+            Очистить список
+          </button>
+        }
+      </div>
+
+      @if (comparedCars.length > 0) {
+        <app-comparison-table
+          [cars]="comparedCars"
+          (removeCar)="removeCar($event)"
+        />
+      } @else {
+        <div class="empty-state">
+          <h3>Список пока пуст</h3>
+          <p>Добавьте автомобили, чтобы сравнить их характеристики.</p>
+        </div>
+      }
+    </section>
+  }
+</section>

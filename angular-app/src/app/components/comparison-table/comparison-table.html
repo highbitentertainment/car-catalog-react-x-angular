@@ -1,0 +1,114 @@
+
+<div class="comparison-wrapper">
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th class="parameter-column">Характеристика</th>
+
+        @for (car of cars; track car.id) {
+          <th>
+            <div class="car-heading">
+              <span>{{ car.make }} {{ car.model }}</span>
+
+              <button
+                class="remove-button"
+                type="button"
+                (click)="removeCar.emit(car.id)"
+              >
+                Удалить
+              </button>
+            </div>
+          </th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Фотография</td>
+
+        @for (car of cars; track car.id) {
+          <td>
+            @if (car.image) {
+              <img
+                class="car-image"
+                [src]="car.image"
+                [alt]="car.make + ' ' + car.model"
+                (error)="car.image = ''"
+              />
+            } @else {
+              <div class="no-image">Нет фото</div>
+            }
+          </td>
+        }
+      </tr>
+
+      <tr>
+        <td>Марка</td>
+        @for (car of cars; track car.id) {
+          <td>{{ car.make }}</td>
+        }
+      </tr>
+
+      <tr>
+        <td>Модель</td>
+        @for (car of cars; track car.id) {
+          <td>{{ car.model }}</td>
+        }
+      </tr>
+
+      <tr>
+        <td>Год выпуска</td>
+        @for (car of cars; track car.id) {
+          <td>{{ getValue(car.year) }}</td>
+        }
+      </tr>
+
+      <tr>
+        <td>Цена</td>
+        @for (car of cars; track car.id) {
+          <td>{{ getPrice(car) }}</td>
+        }
+      </tr>
+
+      <tr>
+        <td>Тип автомобиля</td>
+        @for (car of cars; track car.id) {
+          <td>{{ getValue(car.type) }}</td>
+        }
+      </tr>
+
+      <tr>
+        <td>Тип топлива</td>
+        @for (car of cars; track car.id) {
+          <td>{{ getValue(car.fuel) }}</td>
+        }
+      </tr>
+
+      <tr>
+        <td>Коробка передач</td>
+        @for (car of cars; track car.id) {
+          <td>{{ getValue(car.gearbox) }}</td>
+        }
+      </tr>
+
+      <tr>
+        <td>Мощность (л.с.)</td>
+        @for (car of cars; track car.id) {
+          <td>{{ getValue(car.power) }}</td>
+        }
+      </tr>
+
+      <tr>
+        <td>Подробнее</td>
+        @for (car of cars; track car.id) {
+          <td>
+            <a [href]="'http://localhost:5173/cars/' + car.id">
+              Открыть в каталоге
+            </a>
+          </td>
+        }
+      </tr>
+    </tbody>
+  </table>
+</div>

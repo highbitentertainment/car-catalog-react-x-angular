@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Unbounded', sans-serif;
+  color: #e8e8e8;
+  background: #131313;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #131313;
+  font-family: 'Unbounded', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: 'Unbounded', sans-serif;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Navigation */
+.navbar {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #171717;
+  border-bottom: 1px solid #292929;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar nav a {
+  padding: 10px 17px;
+  color: #929292;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 999px;
+}
+
+.navbar nav a:hover {
+  color: #ffffff;
+}
+
+.navbar nav a.active {
+  color: #131313;
+  background: #ffffff;
+}
+
+/* General layout */
+main {
+  width: min(1180px, 92%);
+  margin: 42px auto;
+}
+
+h1 {
+  font-size: clamp(23px, 3vw, 32px);
+  margin-bottom: 13px;
+}
+
+h2 {
+  font-size: 19px;
+  margin-bottom: 22px;
+}
+
+h3 {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.page-description,
+.status-message {
+  color: #858585;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+/* Buttons */
+.primary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 21px;
+  color: #131313;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  background: #dedede;
+  border-color: #dedede;
+  color: #131313;
+}
+
+.delete-button {
+  padding: 12px 19px;
+  color: #131313;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.delete-button:hover {
+  background: #dedede;
+}
+
+.card-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+/* Filters */
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filters input,
+.filters select,
+.car-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  color: #e8e8e8;
+  background: #1d1d1d;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  outline: none;
+  font-size: 10px;
+}
+
+.filters input::placeholder,
+.car-form input::placeholder {
+  color: #686868;
+}
+
+.filters input:focus,
+.filters select:focus,
+.car-form input:focus {
+  border-color: #777777;
+}
+
+.filters select {
+  cursor: pointer;
+}
+
+.filters option {
+  background: #1d1d1d;
+  color: #e8e8e8;
+}
+
+/* Car cards */
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.car-card {
+  overflow: hidden;
+  background: #1b1b1b;
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.car-card > img,
+.no-photo {
+  display: flex;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #202020;
+}
+
+.no-photo {
+  align-items: center;
+  justify-content: center;
+  color: #777777;
+  font-size: 11px;
+}
+
+.car-card-content {
+  padding: 17px;
+}
+
+.car-card h3 {
+  margin-bottom: 13px;
+}
+
+.car-card p {
+  margin: 8px 0;
+  color: #929292;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.car-card .car-price {
+  margin-top: 15px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.empty-message {
+  padding: 35px;
+  color: #858585;
+  text-align: center;
+  background: #1b1b1b;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+/* Car details */
+.details h1 {
+  margin-bottom: 24px;
+}
+
+.details-image,
+.details-no-photo {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.details-no-photo {
+  align-items: center;
+  justify-content: center;
+  color: #777777;
+  background: #1b1b1b;
+  border: 1px solid #292929;
+  font-size: 11px;
+}
+
+.details-panel {
+  max-width: 900px;
+  padding: 25px;
+  background: #1b1b1b;
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.specifications {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.specifications p {
+  color: #929292;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.specifications strong {
+  color: #e8e8e8;
+  font-weight: 500;
+}
+
+/* Add car form */
+.form-page {
+  max-width: 850px;
+}
+
+.form-page h1 {
+  margin-bottom: 12px;
+}
+
+.car-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+  margin-top: 27px;
+  padding: 25px;
+  background: #1b1b1b;
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.car-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #c5c5c5;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.car-form input {
+  height: 43px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-error {
+  color: #ed8585;
+  font-size: 11px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .navbar {
+    height: auto;
+    min-height: 60px;
+    padding: 10px;
+  }
+
+  .navbar nav {
+    gap: 4px;
+  }
+
+  .navbar nav a {
+    padding: 9px 10px;
+    font-size: 9px;
+  }
+
+  main {
+    margin: 28px auto;
+  }
+
+  .cars-grid,
+  .filters,
+  .car-form,
+  .specifications {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .details-image,
+  .details-no-photo {
+    height: 240px;
+  }
+
+  .car-form {
+    padding: 18px;
+  }
+}

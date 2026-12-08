@@ -1,0 +1,102 @@
+
+.comparison-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #292929;
+  border-radius: 16px;
+}
+
+.comparison-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 18px;
+  border-bottom: 1px solid #292929;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.comparison-table th {
+  color: #fff;
+  background: #191919;
+  font-weight: 600;
+}
+
+.comparison-table td {
+  color: #aaa;
+}
+
+.comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+.comparison-table tbody tr:hover {
+  background: #191919;
+}
+
+.parameter-column,
+.comparison-table tbody td:first-child {
+  color: #fff;
+  font-weight: 600;
+  min-width: 160px;
+}
+
+.car-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.remove-button {
+  border: 1px solid #444;
+  border-radius: 999px;
+  padding: 8px 13px;
+  color: #aaa;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+}
+
+.remove-button:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+.car-image {
+  display: block;
+  width: 170px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #202020;
+}
+
+.no-image {
+  width: 170px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #202020;
+  color: #777;
+}
+
+.comparison-table a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .comparison-table th,
+  .comparison-table td {
+    padding: 12px;
+  }
+}

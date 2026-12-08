@@ -1,0 +1,195 @@
+
+.page {
+  width: 100%;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 600;
+}
+
+.description {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.counter {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 64px;
+  border: 1px solid #333;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 16px;
+}
+
+.add-panel {
+  padding: 26px;
+  margin-bottom: 42px;
+  border: 1px solid #292929;
+  border-radius: 16px;
+  background: #171717;
+}
+
+.add-panel h2,
+.section-heading h2 {
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.form-controls {
+  display: flex;
+  gap: 12px;
+}
+
+select,
+.search-input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 18px;
+  border: 1px solid #333;
+  border-radius: 999px;
+  outline: none;
+  background: #131313;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+select {
+  flex: 1;
+}
+
+select:focus,
+.search-input:focus {
+  border-color: #777;
+}
+
+button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 999px;
+  background: #fff;
+  color: #131313;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.search-input {
+  margin-top: 14px;
+}
+
+.hint {
+  margin: 14px 0 0;
+  color: #777;
+  font-size: 10px;
+}
+
+.message {
+  margin: -20px 0 28px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.clear-button {
+  border: 1px solid #444;
+  background: transparent;
+  color: #aaa;
+}
+
+.clear-button:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.empty-state,
+.status {
+  padding: 55px 20px;
+  border: 1px solid #292929;
+  border-radius: 16px;
+  text-align: center;
+  background: #171717;
+}
+
+.empty-state h3 {
+  color: #fff;
+  font-size: 14px;
+}
+
+.empty-state p,
+.status {
+  color: #888;
+  font-size: 11px;
+}
+
+.error {
+  color: #ff7777;
+}
+
+.error button {
+  display: block;
+  margin: 20px auto 0;
+}
+
+@media (max-width: 650px) {
+  .page-heading {
+    align-items: flex-start;
+  }
+
+  .add-panel {
+    padding: 18px;
+  }
+
+  .form-controls {
+    flex-direction: column;
+  }
+
+  .form-controls button {
+    width: 100%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

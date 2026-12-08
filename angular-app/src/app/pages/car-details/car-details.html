@@ -1,0 +1,90 @@
+
+<section class="details-page">
+  @if (loading) {
+    <div class="status">
+      Загрузка автомобиля...
+    </div>
+  } @else if (error) {
+    <div class="status error">
+      {{ error }}
+    </div>
+  } @else if (car) {
+    <div class="details-heading">
+      <span class="eyebrow">CAR DETAILS</span>
+      <h1>{{ car.make }} {{ car.model }}</h1>
+      <p>Информация об автомобиле</p>
+    </div>
+
+    <div class="details-card">
+      @if (car.image) {
+        <img
+          class="car-image"
+          [src]="car.image"
+          [alt]="car.make + ' ' + car.model"
+          (error)="car.image = ''"
+        />
+      } @else {
+        <div class="no-image">Нет фото</div>
+      }
+
+      <div class="details-info">
+        <div class="detail-row">
+          <span>Марка</span>
+          <strong>{{ car.make }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Модель</span>
+          <strong>{{ car.model }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Год выпуска</span>
+          <strong>{{ car.year }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Тип автомобиля</span>
+          <strong>{{ car.type || 'Не указано' }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Топливо</span>
+          <strong>{{ car.fuel || 'Не указано' }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Коробка передач</span>
+          <strong>{{ car.gearbox || 'Не указано' }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Мощность</span>
+          <strong>{{ car.power || 'Не указано' }} л.с.</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Цена</span>
+          <strong>
+            {{ car.price === null ? 'Не указана' : car.price + ' ₽' }}
+          </strong>
+        </div>
+
+        <button
+          type="button"
+          class="add-button"
+          (click)="addToComparison()"
+        >
+          Добавить к сравнению
+        </button>
+
+        <a
+          class="react-link"
+          [href]="'http://localhost:5173/cars/' + car.id"
+        >
+          Открыть в React
+        </a>
+      </div>
+    </div>
+  }
+</section>

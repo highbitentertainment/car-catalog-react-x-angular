@@ -1,0 +1,118 @@
+
+.details-page {
+  width: 100%;
+}
+
+.details-heading {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+.details-heading p {
+  color: #888;
+  font-size: 12px;
+}
+
+.details-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+  gap: 36px;
+  padding: 26px;
+  border: 1px solid #292929;
+  border-radius: 16px;
+  background: #171717;
+}
+
+.car-image,
+.no-image {
+  width: 100%;
+  min-height: 280px;
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #202020;
+}
+
+.no-image {
+  display: grid;
+  place-items: center;
+  color: #777;
+}
+
+.details-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #292929;
+  font-size: 11px;
+}
+
+.detail-row span {
+  color: #888;
+}
+
+.detail-row strong {
+  color: #fff;
+  text-align: right;
+}
+
+.add-button {
+  margin-top: 26px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 999px;
+  background: #fff;
+  color: #131313;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.react-link {
+  margin-top: 18px;
+  color: #aaa;
+  text-align: center;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.status {
+  padding: 40px;
+  color: #aaa;
+  text-align: center;
+}
+
+.error {
+  color: #ff7777;
+}
+
+@media (max-width: 750px) {
+  .details-card {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .car-image,
+  .no-image {
+    min-height: 200px;
+  }
+}
