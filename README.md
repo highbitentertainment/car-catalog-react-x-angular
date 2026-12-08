@@ -3,7 +3,7 @@ Car catalog writen on React (Car catalog) + Angular (Car compare).
 
 ## React - Deploy Instructions
 
-    1. Open directory.
+1. Open directory.
 
     cd react-app
 
